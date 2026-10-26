@@ -17,13 +17,88 @@ div.bevel {
 div.bevel > div.span {
     margin-top: -10px;
     margin-left: 10px;
+    margin-right: 10px;
+    display: flex;
+    align-items: center;
 }
 
 div.bevel > div.span > span {
     font-size: 1.1em;
     padding: 0 3px 0 3px;
     background-color: white;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
+
+div.bevel > div.span > button {
+    flex: 0 0 auto;
+}
+
+/* Connection status (signal strength and ping) in the header border */
+.header-status {
+    flex: 0 0 auto;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0 5px;
+    background-color: var(--bg-color);
+    font-size: 0.9em;
+    white-space: nowrap;
+}
+
+.signal-indicator {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 1.1em;
+}
+
+.signal-bar {
+    width: 3px;
+    border-radius: 1px;
+    background-color: currentColor;
+    opacity: 0.2;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.signal-bar.active {
+    opacity: 1;
+}
+
+.signal-indicator.low .signal-bar.active {
+    background-color: red;
+}
+
+.signal-bar:nth-child(1) {
+    height: 30%;
+}
+
+.signal-bar:nth-child(2) {
+    height: 45%;
+}
+
+.signal-bar:nth-child(3) {
+    height: 60%;
+}
+
+.signal-bar:nth-child(4) {
+    height: 80%;
+}
+
+.signal-bar:nth-child(5) {
+    height: 100%;
+}
+
+.header-ping {
+    font-variant-numeric: tabular-nums;
+    min-width: 5em;
+    text-align: right;
+}
+
 div.sliderexpandable > div.span {
     height:0;
 }

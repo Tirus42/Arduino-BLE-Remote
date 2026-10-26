@@ -87,6 +87,8 @@
     "UIElement/UIPasswordFieldElement.ts",
     "UIElement/UICompassElement.ts",
 
+    "UIElement/Header/UIHeaderStatusElement.ts",
+
     "GUIProtocol/GUIProtocol.ts",
     "GUIProtocol/DataBuilder.ts",
     "GUIProtocol/BLEDataWriter.ts",

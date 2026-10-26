@@ -10,7 +10,7 @@ class BLEDeviceConnection extends UIGroupElement {
 	connectingAnimationElement: HTMLDivElement | null;
 
 	pingTimer: number | undefined;
-	pingLabelElement: HTMLLabelElement | null;
+	headerStatus: UIHeaderStatusElement | null;
 	lastPingData: PingData | null;
 
 	failedNotificationListenCount: number = 0;
@@ -45,7 +45,7 @@ class BLEDeviceConnection extends UIGroupElement {
 		}
 
 		this.connectingAnimationElement = this._createConnectingAnimation();
-		this.pingLabelElement = null;
+		this.headerStatus = null;
 		this.lastPingData = null;
 	}
 
@@ -287,12 +287,13 @@ class BLEDeviceConnection extends UIGroupElement {
 	private _handlePingResponse(data: PingResposeData) {
 		const time = Math.round(this.lastPingData ? (performance.now() - this.lastPingData.sendTime) : -1);
 
-		if (!this.pingLabelElement) {
-			this.pingLabelElement = HTML.CreateLabelElement();
-			this.addToGroupHeader(this.pingLabelElement);
+		if (!this.headerStatus) {
+			this.headerStatus = new UIHeaderStatusElement();
+			this.addToGroupHeader(this.headerStatus.container);
 		}
 
-		this.pingLabelElement.innerText = ("rssi: " + data.rssi + " dBm, ping: " + time + " ms");
+		this.headerStatus.setSignalStrength(data.rssi);
+		this.headerStatus.setPingTime(time);
 
 		if (Config.GetLogPingDetails()) {
 			const uptimeDate = new Date(0);
@@ -307,7 +308,7 @@ class BLEDeviceConnection extends UIGroupElement {
 
 	private _startPing() {
 		this.pingTimer = setInterval(async() => {
-			if (!this.pingLabelElement && this.lastPingData) {
+			if (!this.headerStatus && this.lastPingData) {
 				// First ping did not respond.
 				// Probably a library version without ping support.
 				// Stop pinging
