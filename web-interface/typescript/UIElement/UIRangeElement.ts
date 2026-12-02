@@ -6,7 +6,7 @@ class UIRangeElement extends AUIElement {
 	maxValue: number;
 	showPercent: boolean;
 
-	constructor(name: string, parent: UIGroupElement, min: number, max: number, value: number, showPercent: boolean = false) {
+	constructor(name: string, parent: UIGroupElement, min: number, max: number, value: number, showPercent: boolean = false, width?: number) {
 		super(UIElementType.RangeSelector, name, parent);
 
 		this.container = HTML.CreateDivElement('bevel');
@@ -25,15 +25,37 @@ class UIRangeElement extends AUIElement {
 
 		spanDiv.appendChild(span);
 
-		this.container.appendChild(spanDiv);
-		this.container.appendChild(this.range);
-		this.container.appendChild(this.rawValueLabel);
+		this.rawValueLabel.classList.add('range-value');
 
+		const rangeContainer = HTML.CreateDivElement('range-container');
+		rangeContainer.appendChild(this.range);
+		rangeContainer.appendChild(this.rawValueLabel);
+
+		this.container.appendChild(spanDiv);
+		this.container.appendChild(rangeContainer);
+
+		this.setWidth(width);
 		this._updateUIValues();
 	}
 
 	getDomRootElement() : HTMLElement {
 		return this.container;
+	}
+
+	/**
+	 * Sets the width of the slider.
+	 *
+	 * Without a fixed width, the slider uses all available horizontal space.
+	 * A positive width is interpreted as pixels.
+	 */
+	setWidth(width?: number) {
+		if (width === undefined || width === null || width <= 0) {
+			this.range.style.width = '100%';
+			this.range.style.flex = '1 1 auto';
+		} else {
+			this.range.style.width = width + 'px';
+			this.range.style.flex = '0 0 auto';
+		}
 	}
 
 	override setReadOnly(readOnly: boolean) {

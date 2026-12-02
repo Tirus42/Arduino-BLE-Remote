@@ -218,9 +218,11 @@ struct RangeElement : public AControlElementWithParentAndValue<IInt32DataHandler
 	int32_t min;
 	int32_t max;
 	bool showPercent : 1;
+	// Width of the slider in the web GUI in pixels. Not set -> use the full available width.
+	std::optional<uint16_t> width;
 
 	RangeElement(GroupElement* parent, const std::string& name, int32_t min, int32_t max, std::shared_ptr<IInt32DataHandler> dataHandler) :
-		AControlElementWithParentAndValue(parent, name, dataHandler), min(min), max(max), showPercent(false) {}
+		AControlElementWithParentAndValue(parent, name, dataHandler), min(min), max(max), showPercent(false), width(std::nullopt) {}
 
 	GroupElement* endRange() {
 		return parent;
@@ -232,6 +234,16 @@ struct RangeElement : public AControlElementWithParentAndValue<IInt32DataHandler
 	 */
 	RangeElement* setShowPercent(bool showPercent = true) {
 		this->showPercent = showPercent;
+		return this;
+	}
+
+	/**
+	 * Sets a fixed width for the slider in the web GUI in pixels.
+	 * If no width is set, the slider uses the full available width.
+	 * A width of 0 removes the fixed width again.
+	 */
+	RangeElement* setWidth(uint16_t width) {
+		this->width = width > 0 ? std::optional<uint16_t>(width) : std::nullopt;
 		return this;
 	}
 
@@ -247,6 +259,11 @@ struct RangeElement : public AControlElementWithParentAndValue<IInt32DataHandler
 		s << min;
 		s << ",\"max\":"_s;
 		s << max;
+
+		if (width) {
+			s << ","_s;
+			s << jsonField("width", int32_t(*width));
+		}
 
 		if (showPercent) {
 			s << ","_s;

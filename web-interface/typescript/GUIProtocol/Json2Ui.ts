@@ -22,6 +22,7 @@ interface RangeDataJSON extends NumberValueJSON {
 	min: number;
 	max: number;
 	percent?: boolean;
+	width?: number;
 }
 
 interface CheckboxJSON extends NumberValueJSON {}
@@ -94,8 +95,9 @@ function ProcessJSON(currentRoot: UIGroupElement, jsonNode: ADataJSON) {
 			const jMax = rangeNode.max;
 			const jValue = rangeNode.value;
 			const jShowPercent = rangeNode.percent === true;
+			const jWidth = rangeNode.width;
 
-			createdElement = currentRoot.addRange(jName, jMin, jMax, jValue, jShowPercent);
+			createdElement = currentRoot.addRange(jName, jMin, jMax, jValue, jShowPercent, jWidth);
 			break;
 		}
 

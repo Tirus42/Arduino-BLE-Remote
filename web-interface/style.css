@@ -117,6 +117,28 @@ div.bevel > section > label.toggle {
     margin-bottom: 10px;
 }
 
+/* Range slider: full width by default, optional fixed width set by the ESP. */
+div.bevel > div.range-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+div.bevel > div.range-container > input[type=range] {
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+}
+
+div.bevel > div.range-container > label.range-value {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
 div.radio {
     min-height: 3em;
 }
