@@ -21,6 +21,7 @@ class RGBColor extends IColor {
 		this.b = b;
 	}
 
+	/// Creates a hexadecimal string for HTML.
 	toHexColor() : string {
 		return '#'	+ this.r.toString(16).padStart(2, '0')
 					+ this.g.toString(16).padStart(2, '0')
@@ -31,12 +32,16 @@ class RGBColor extends IColor {
 		return Math.max(this.r, this.g, this.b);
 	}
 
-	scale(factor : number) {
+	/// Multiplies all components with the given factor.
+	scale(factor : number) : RGBColor {
 		this.r *= factor;
 		this.g *= factor;
 		this.b *= factor;
+
+		return this;
 	}
 
+	/// Scales all values to keep the color composition, but scales it to the max brightness
 	scaleToMax() : RGBColor {
 		const maxValue = this.getMaxComponentValue();
 
@@ -47,6 +52,20 @@ class RGBColor extends IColor {
 		}
 
 		return this;
+	}
+
+	/// Interpolates this color to the given other color. factor = 0 => only this color, factor 1 => only other color.
+	interpolateTo(other: RGBColor, factor: number) : RGBColor {
+		return new RGBColor(
+			InterpolateTo(this.r, other.r, factor),
+			InterpolateTo(this.g, other.g, factor),
+			InterpolateTo(this.b, other.b, factor)
+		)
+	}
+
+	/// Returns a copy of this object
+	copy() : RGBColor {
+		return new RGBColor(this.r, this.g, this.b);
 	}
 
 	override toRGB() : RGBColor {
@@ -117,16 +136,31 @@ class RGBWColor extends RGBColor {
 		return Math.max(this.r, this.g, this.b, this.w);
 	}
 
-	override scale(factor : number) {
+	override scale(factor : number) : RGBWColor {
 		this.r *= factor;
 		this.g *= factor;
 		this.b *= factor;
 		this.w *= factor;
+
+		return this;
 	}
 
 	override scaleToMax() : RGBWColor {
 		super.scaleToMax();
 		return this;
+	}
+
+	override interpolateTo(other: RGBWColor, factor: number) : RGBWColor {
+		return new RGBWColor(
+			InterpolateTo(this.r, other.r, factor),
+			InterpolateTo(this.g, other.g, factor),
+			InterpolateTo(this.b, other.b, factor),
+			InterpolateTo(this.w, other.w, factor)
+		)
+	}
+
+	override copy() : RGBWColor {
+		return new RGBWColor(this.r, this.g, this.b, this.w);
 	}
 
 	override toRGBW() : RGBWColor {
@@ -262,4 +296,8 @@ function ExtractColorChannels(inputString: string) : ColorChannels {
 	const w = inputString.includes('W');
 
 	return new ColorChannels(r, g, b, w);
+}
+
+function InterpolateTo(a: number, b: number, factor: number) : number {
+	return a * (1.0 - factor) + b * factor;
 }
