@@ -401,6 +401,37 @@ struct ButtonElement : public AControlElementWithParent<ButtonElement> {
 	}
 };
 
+/**
+ * Inserts a line break in the web GUI.
+ *
+ * Breaks the flow of the elements after this element, e.g. to place
+ * the following elements on a new line without the overhead of a group.
+ */
+struct LineBreakElement : public AControlElementWithParent<LineBreakElement> {
+	LineBreakElement(GroupElement* parent) :
+		AControlElementWithParent(parent, "") {}
+
+	GroupElement* endLineBreak() {
+		return parent;
+	}
+
+	virtual const char* getElementTypeName() const override {
+		return "linebreak";
+	}
+
+	virtual std::string toJSON() const override {
+		return jsonPrefix() + "}"_s;
+	}
+
+	virtual std::unique_ptr<AValueWrapper> getValue(const std::vector<std::string>& path) const override {
+		return nullptr;
+	}
+
+	virtual bool setValue(const std::vector<std::string>& path, const AValueWrapper& newValue) override {
+		return false;
+	}
+};
+
 struct NumberFieldInt32Element : public AControlElementWithParentAndValue<IInt32DataHandler, NumberFieldInt32Element> {
 	bool readOnly: 1;
 
@@ -583,6 +614,14 @@ struct GroupElement : public AControlElementWithParent<GroupElement> {
 
 	GroupElement* addGroup(std::string name) {
 		return _addElement(std::make_unique<GroupElement>(this, name));
+	}
+
+	/**
+	 * Inserts a line break into the web GUI.
+	 * The elements which follow are placed on a new line.
+	 */
+	LineBreakElement* addLineBreak() {
+		return _addElement(std::make_unique<LineBreakElement>(this));
 	}
 
 	RangeElement* addRange(std::string name, int min, int max, std::shared_ptr<IInt32DataHandler> handler) {

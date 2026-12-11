@@ -132,6 +132,11 @@ function ProcessJSON(currentRoot: UIGroupElement, jsonNode: ADataJSON) {
 			break;
 		}
 
+		case 'linebreak': {
+			createdElement = currentRoot.addLineBreak();
+			break;
+		}
+
 		case 'numberfield_int32': {
 			const numberFieldNode = <NumberFieldJSON>(jsonNode);
 			const jValue = numberFieldNode.value;

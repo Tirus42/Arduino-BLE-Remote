@@ -126,6 +126,12 @@ class UIGroupElement extends AUIElement {
 		return group;
 	}
 
+	addLineBreak() : UILineBreakElement {
+		const element = new UILineBreakElement(this);
+		this._addChildElement(element);
+		return element;
+	}
+
 	private _addChildElement(newElement: AUIElement) {
 		this.elements.push(newElement);
 		this.contentDiv.appendChild(newElement.getDomRootElement());

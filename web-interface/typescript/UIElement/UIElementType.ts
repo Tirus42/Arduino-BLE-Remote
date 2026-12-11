@@ -10,4 +10,5 @@ enum UIElementType {
 	TextField,
 	PasswordField,
 	Compass,
+	LineBreak,
 }

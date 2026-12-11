@@ -86,6 +86,7 @@
     "UIElement/UITextFieldElement.ts",
     "UIElement/UIPasswordFieldElement.ts",
     "UIElement/UICompassElement.ts",
+    "UIElement/UILineBreakElement.ts",
 
     "UIElement/Header/UIHeaderStatusElement.ts",
 
